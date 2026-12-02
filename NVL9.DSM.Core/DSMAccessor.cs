@@ -8,7 +8,7 @@ public class DSMAccessor
 
     public HttpContext HttpContext => httpContext;
 
-    public string Audience => httpContext.User.Claims.FirstOrDefault(c => c.Type == "aud")?.Value;
+    public string? Audience => httpContext.User.Claims.FirstOrDefault(c => c.Type == "aud")?.Value;
 
     public Guid SubscriberId
     {
@@ -25,7 +25,7 @@ public class DSMAccessor
         this.httpContext = httpContext;
     }
 
-    public static DSMAccessor Instance { get; private set; }
+    public static DSMAccessor Instance { get; private set; } = null!;
 
     public static void Init(HttpContext httpContext)
     {

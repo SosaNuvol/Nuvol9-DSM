@@ -13,8 +13,8 @@ public class CodeBlock
     public IList<CodeBlockArgument> Arguments { get; private set; } = new List<CodeBlockArgument>();
 
     public bool IsValidArgList { get; private set; }
-    public object FilePath { get; internal set; }
-    public object LineNumber { get; internal set; }
+    public object FilePath { get; internal set; } = null!;
+    public object LineNumber { get; internal set; } = null!;
 
     public CodeBlock(StackFrame stackFrame, object[] providedArguments, ICallerMethodName callerMethodName)
     {

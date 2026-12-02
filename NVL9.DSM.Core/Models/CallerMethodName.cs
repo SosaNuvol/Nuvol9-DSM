@@ -15,9 +15,9 @@ public interface ICallerMethodName
 
 public class CallerMethodName : ICallerMethodName
 {
-    public string Method { get; private set; }
-    public string ClassName { get; private set; }
-    public string FilePath { get; private set; }
+    public string Method { get; private set; } = null!;
+    public string ClassName { get; private set; } = null!;
+    public string FilePath { get; private set; } = null!;
     public int LineNumber { get; private set; }
 
     public CallerMethodName(StackFrame stackFrame)
@@ -48,7 +48,7 @@ public class CallerMethodName : ICallerMethodName
         }
 
         Method = methodName;
-        ClassName = declaringType?.Name;
+        ClassName = declaringType?.Name!;
     }
 
     public CallerMethodName(string methodName, string className, string filePath, int lineNumber)

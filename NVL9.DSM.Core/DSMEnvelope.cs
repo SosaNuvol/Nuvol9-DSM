@@ -64,7 +64,7 @@ public partial class DSMEnvelope<T> : IDSMEnvelope
 
     private IList<string> _obfuscatedListOfArguments = null!;
 
-    public T Value { get; private set; }
+    public T Value { get; private set; } = default!;
 
     private DSMEnvelope()
     {
